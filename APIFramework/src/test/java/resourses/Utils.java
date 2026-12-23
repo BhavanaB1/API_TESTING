@@ -21,7 +21,7 @@ public class Utils {
             PrintStream log = new PrintStream(new FileOutputStream("Logoutput.txt"));
             req = new RequestSpecBuilder()
                     .setBaseUri(global_Variable("baseurl"))
-                    .addQueryParam("key", "qaclick123")
+                    .addQueryParam("key", System.getenv("API_KEY"))
                     .addFilter(RequestLoggingFilter.logRequestTo(log))   //for request log
                     .addFilter(ResponseLoggingFilter.logResponseTo(log)) //For response log
                     .setContentType(ContentType.JSON)

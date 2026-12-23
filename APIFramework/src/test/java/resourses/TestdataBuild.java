@@ -13,7 +13,7 @@ public class TestdataBuild {
         Addplace ap = new Addplace();
         ap.setAccuracy(50);
         ap.setName(name);
-        ap.setPhobe_number("(+91) 983 893 3937");
+        ap.setPhobe_number("(+91) 900 000 0000");
         ap.setAddress(address);
         ap.setWebsite("http://google.com");
         ap.setLanguage(language);

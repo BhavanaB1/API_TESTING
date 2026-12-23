@@ -32,11 +32,17 @@ public class Utils {
     }
     public static String global_Variable(String baseurl) throws IOException {
 
-        //In java, there is a class called properties,creating object for that class, so
-        //if we have any .properties file extensions it scans and get value from that file
-        Properties prop =new Properties();
-        FileInputStream Fsi =new FileInputStream("C:\\Users\\karth\\Desktop\\API_Testing\\Intellij_Projects\\APIFramework\\src\\test\\java\\resourses\\global.properties");
-        prop.load(Fsi);
+        Properties prop = new Properties();
+        try (InputStream input = getClass()
+        .getClassLoader()
+        .getResourceAsStream("global.properties")) {
+
+            if (input == null) {
+        throw new RuntimeException("global.properties file not found");
+    }
+
+    prop.load(input);
+}
         return prop.getProperty("baseurl");
     }
 
